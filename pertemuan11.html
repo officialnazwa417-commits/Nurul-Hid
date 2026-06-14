@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pertemuan11 - JavaScript Dasar, Variabel, & Fungsi</title>
+
+<style>
+
+body{
+    font-family: Segoe UI, Arial, sans-serif;
+    background:#0d47a1;
+    color:white;
+    padding:40px;
+}
+
+.container{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+}
+
+h1{
+    color:#0d47a1;
+    text-align:center;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:25px;
+}
+
+.card{
+    background:#f4f4f4;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.logo{
+    width:180px;
+    height:180px;
+    background:#2196f3;
+    color:white;
+    font-size:40px;
+    font-weight:bold;
+    text-align:center;
+    line-height:180px;
+    border-radius:50%;
+    margin:20px auto;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    background:#1565c0;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+.hasil{
+    margin-top:15px;
+    font-weight:bold;
+    color:#1565c0;
+}
+
+.menu{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.menu a{
+    flex:1;
+    min-width:200px;
+    text-align:center;
+}
+
+a{
+    display:inline-block;
+    margin-top:20px;
+    background:#7dd5fa;
+    color:black;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+a:hover{
+    background:#7dd5fa;
+}
+
+@media screen and (max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .menu{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>pertemuan11</h1>
+    <h1>JavaScript Dasar, Variabel, & Fungsi</h1>
+
+    <div class="menu">
+        <a href="#logo">Logo JavaScript</a>
+        <a href="#search">Search Engine Form</a>
+        <a href="#ip">Menghitung Indeks Prestasi</a>
+    </div>
+
+    <!-- Materi 1 -->
+    <h2 id="logo">1. Logo JavaScript</h2>
+
+    <div class="card">
+
+        <p>
+            Contoh penggunaan fungsi JavaScript untuk mengubah warna logo.
+        </p>
+
+        <div class="logo" id="logojs">
+            JS
+        </div>
+
+        <button onclick="ubahLogo()">
+            Ubah Warna Logo
+        </button>
+
+    </div>
+
+    <!-- Materi 2 -->
+    <h2 id="search">2. Search Engine Form</h2>
+
+    <div class="card">
+
+        <p>
+            Form pencarian sederhana menggunakan JavaScript.
+        </p>
+
+        <input
+        type="text"
+        id="keyword"
+        placeholder="Masukkan kata kunci">
+
+        <button onclick="cariGoogle()">
+            Cari di Google
+        </button>
+
+    </div>
+
+    <!-- Materi 3 -->
+    <h2 id="ip">3. Menghitung Indeks Prestasi</h2>
+
+    <div class="card">
+
+        <p>
+            Masukkan nilai mata kuliah untuk menghitung IP.
+        </p>
+
+        <input type="number" id="n1" placeholder="Nilai Mata Kuliah 1">
+
+        <input type="number" id="n2" placeholder="Nilai Mata Kuliah 2">
+
+        <input type="number" id="n3" placeholder="Nilai Mata Kuliah 3">
+
+        <input type="number" id="n4" placeholder="Nilai Mata Kuliah 4">
+
+        <button onclick="hitungIP()">
+            Hitung IP
+        </button>
+
+        <div id="hasilIP" class="hasil"></div>
+
+    </div>
+
+    <a href="materi.html">
+    Kembali ke Daftar Materi
+</a>
+
+</div>
+
+<script>
+
+function ubahLogo(){
+
+    var warna = [
+        "red",
+        "green",
+        "blue",
+        "orange",
+        "purple",
+        "pink"
+    ];
+
+    var random =
+    Math.floor(Math.random() * warna.length);
+
+    document.getElementById("logojs")
+    .style.backgroundColor = warna[random];
+}
+
+function cariGoogle(){
+
+    var kata =
+    document.getElementById("keyword").value;
+
+    if(kata == ""){
+
+        alert("Masukkan kata kunci terlebih dahulu!");
+
+    }else{
+
+        window.open(
+        "https://www.google.com/search?q=" + kata);
+
+    }
+
+}
+
+function hitungIP(){
+
+    var n1 =
+    parseFloat(document.getElementById("n1").value) || 0;
+
+    var n2 =
+    parseFloat(document.getElementById("n2").value) || 0;
+
+    var n3 =
+    parseFloat(document.getElementById("n3").value) || 0;
+
+    var n4 =
+    parseFloat(document.getElementById("n4").value) || 0;
+
+    var ip = (n1 + n2 + n3 + n4) / 4;
+
+    document.getElementById("hasilIP").innerHTML =
+    "Indeks Prestasi (IP) Anda = " +
+    ip.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>

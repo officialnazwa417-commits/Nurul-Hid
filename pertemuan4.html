@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>pertemuan4 - Operator pada JavaScript</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            background: #0d47a1;
+            color: white;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #7dd5fa;
+            color: black;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        a:hover {
+            background: #ffb700;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>pertemuan4 - Operator pada JavaScript</h1>
+    <hr>
+
+    <!-- Bagian Checkbox -->
+    <h2>Latihan Dengan Objek Checkbox</h2>
+    <p>Memasukkan Data Dengan Objek Checkbox</p>
+    <form name="fform">
+        <label>
+            <input type="checkbox" name="hobi" value="Menyanyi"> Menyanyi
+        </label><br>
+        <label>
+            <input type="checkbox" name="hobi" value="Make up"> Make up
+        </label><br><br>
+        <button type="button" onclick="cekHobi()">CONFIRM</button>
+        <button type="reset">RESET</button>
+    </form>
+    <hr>
+
+    <!-- Bagian Radio -->
+    <h2>Latihan Dengan Objek Radio</h2>
+    <p>Memasukkan Data Dengan Objek Radio</p>
+    <form name="formRadio">
+        <label>
+            <input type="radio" name="gender" value="Wanita"> Wanita
+        </label><br>
+        <label>
+            <input type="radio" name="gender" value="Pria"> Pria
+        </label><br><br>
+        <button type="button" onclick="radioBox()">CONFIRM</button>
+        <button type="reset">RESET</button>
+    </form>
+    <hr>
+
+    <!-- Bagian Select -->
+    <h2>Latihan Dengan Objek Select</h2>
+    <p>Objek Select digunakan untuk memilih data dari daftar pilihan.</p>
+    <form name="formSelect">
+        Jurusan:<br>
+        <select name="Jurusan">
+            <option value="Teknik Informatika">Teknik Informatika</option>
+            <option value="Manajemen Informatika">Manajemen Informatika</option>
+            <option value="Teknik Komputer">Teknik Komputer</option>
+        </select><br><br>
+        Output Jurusan: <input type="text" name="Ojurusan" readonly><br><br>
+        <button type="button" onclick="pilihJurusan()">CONFIRM</button>
+        <button type="reset">RESET</button>
+    </form>
+    <hr>
+
+    <!-- Bagian TextArea -->
+    <h2>Latihan Dengan Objek TextArea</h2>
+    <p>TextArea digunakan untuk memasukkan teks panjang atau beberapa baris.</p>
+    <form name="formTextArea">
+        Keterangan:<br>
+        <textarea name="Ket" rows="4" cols="40"></textarea><br><br>
+        Output Keterangan:<br>
+        <textarea name="OKet" rows="4" cols="40" readonly></textarea><br><br>
+        <button type="button" onclick="isiKet()">CONFIRM</button>
+        <button type="reset">RESET</button>
+    </form>
+
+    <!-- Tombol Kembali -->
+    <a href="materi.html">Kembali ke Daftar Materi</a>
+
+</div>
+
+<script>
+    function cekHobi() {
+        const checkboxes = document.getElementsByName("hobi");
+        let hasil = [];
+        for (let i = 0; i < checkboxes.length; i++) {
+            if (checkboxes[i].checked) {
+                hasil.push(checkboxes[i].value);
+            }
+        }
+        if (hasil.length > 0) {
+            alert("Hobi Anda: " + hasil.join(", "));
+        } else {
+            alert("Silakan pilih minimal satu hobi!");
+        }
+    }
+
+    function radioBox() {
+        const radios = document.getElementsByName("gender");
+        let ket = "";
+        for (let i = 0; i < radios.length; i++) {
+            if (radios[i].checked) {
+                ket = radios[i].value;
+                break;
+            }
+        }
+        if (ket !== "") {
+            alert("Anda adalah seorang " + ket);
+        } else {
+            alert("Silakan pilih salah satu opsi!");
+        }
+    }
+
+    function pilihJurusan() {
+        var jurusanastr = document.formSelect.Jurusan.value;
+        document.formSelect.Ojurusan.value = jurusanastr;
+    }
+
+    function isiKet() {
+        var ketstr = document.formTextArea.Ket.value;
+        document.formTextArea.OKet.value = ketstr;
+    }
+</script>
+
+</body>
+</html>

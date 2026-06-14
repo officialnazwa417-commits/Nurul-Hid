@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>halaman login</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+    rgba(101, 115, 159, 0.7),
+    rgba(0,20,80,0.7)),
+    url("assets/bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.container{
+    width:850px;
+    max-width:95%;
+}
+
+.judul{
+    text-align:center;
+    color:white;
+    font-size:70px;
+    margin-bottom:15px;
+}
+
+.judul span{
+    color:rgb(134, 222, 249);
+}
+
+.subjudul{
+    text-align:center;
+    color:#d6d6d6;
+    font-size:22px;
+    margin-bottom:30px;
+}
+
+.box{
+    background:#13296f;
+    border:3px solid #00a2ff;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 0 30px rgba(0,170,255,0.5);
+}
+
+.tabs{
+    display:flex;
+}
+
+.tab{
+    width:50%;
+    text-align:center;
+    padding:30px;
+    font-size:28px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#10236d;
+    color:#9fb0d7;
+}
+
+.tab.active{
+    background:#24385d;
+    color:rgb(134, 219, 247);
+    border-bottom:5px solid rgb(134, 239, 255);
+}
+
+.form{
+    padding:50px;
+}
+
+.register-form{
+    display:none;
+}
+
+label{
+    display:block;
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.input-box{
+    width:100%;
+    padding:20px;
+    border-radius:20px;
+    border:3px solid #0099ff;
+    margin-bottom:30px;
+    font-size:20px;
+}
+
+.btn{
+    width:100%;
+    padding:18px;
+    border:none;
+    border-radius:20px;
+    background:#1498ee;
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#0c7ad1;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="judul">
+        halaman <span>login</span>
+    </h1>
+
+    <p class="subjudul">
+        Masuk untuk mengakses materi pembelajaran
+    </p>
+
+    <div class="box">
+
+        <div class="tabs">
+            <div class="tab active" onclick="showLogin()">Login</div>
+            <div class="tab" onclick="showRegister()">Daftar</div>
+        </div>
+
+        <!-- Login -->
+
+        <div class="form login-form">
+
+            <label>Username</label>
+
+            <input type="text"
+            id="loginUsername"
+            class="input-box"
+            placeholder="Masukkan Username">
+
+            <label>Password</label>
+
+            <input type="password"
+            id="loginPassword"
+            class="input-box"
+            placeholder="Masukkan Password">
+
+            <button class="btn" onclick="loginUser()">
+                Login
+            </button>
+
+        </div>
+
+        <!-- Register -->
+
+        <div class="form register-form">
+
+            <label>Username</label>
+
+            <input type="text"
+            id="regUsername"
+            class="input-box"
+            placeholder="Buat Username">
+
+            <label>Password</label>
+
+            <input type="password"
+            id="regPassword"
+            class="input-box"
+            placeholder="Buat Password">
+
+            <button class="btn" onclick="registerUser()">
+                Daftar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const tabs = document.querySelectorAll(".tab");
+const loginForm = document.querySelector(".login-form");
+const registerForm = document.querySelector(".register-form");
+
+function showLogin(){
+
+tabs[0].classList.add("active");
+tabs[1].classList.remove("active");
+
+loginForm.style.display="block";
+registerForm.style.display="none";
+
+}
+
+function showRegister(){
+
+tabs[1].classList.add("active");
+tabs[0].classList.remove("active");
+
+loginForm.style.display="none";
+registerForm.style.display="block";
+
+}
+
+function registerUser(){
+
+let username =
+document.getElementById("regUsername").value;
+
+let password =
+document.getElementById("regPassword").value;
+
+if(username==="" || password===""){
+
+alert("Username dan Password wajib diisi!");
+return;
+
+}
+
+localStorage.setItem(username,password);
+
+alert("Pendaftaran Berhasil!");
+
+showLogin();
+
+}
+
+function loginUser(){
+
+let username =
+document.getElementById("loginUsername").value;
+
+let password =
+document.getElementById("loginPassword").value;
+
+let cekPassword =
+localStorage.getItem(username);
+
+if(cekPassword===password){
+
+alert("Login Berhasil!");
+
+window.location.href="materi.html";
+
+}else{
+
+alert("Username atau Password Salah!");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

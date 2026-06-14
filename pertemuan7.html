@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>pertemuan7 - Perulangan & Percabangan</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            background: #0d47a1;
+            color: white;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            background: #7dd5fa;
+            color: black;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        a:hover {
+            background: #ffb700;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>pertemuan7 - Perulangan & Percabangan Pada JavaScript</h1>
+
+    <!-- Materi Perulangan -->
+    <h2>Perulangan dalam JavaScript</h2>
+    <p>Perulangan adalah struktur kontrol yang digunakan untuk mengeksekusi kode secara berulang selama kondisi tertentu terpenuhi.</p>
+
+    <h3>Contoh Perulangan For</h3>
+    <pre>
+for (var i = 1; i <= 5; i++) {
+    console.log("Perulangan ke-" + i);
+}
+    </pre>
+
+    <h3>Contoh Perulangan While</h3>
+    <pre>
+var i = 1;
+while (i <= 5) {
+    console.log("Perulangan ke-" + i);
+    i++;
+}
+    </pre>
+
+    <h3>Contoh Perulangan Do...While</h3>
+    <pre>
+var i = 1;
+do {
+    console.log("Perulangan ke-" + i);
+    i++;
+} while (i <= 5);
+    </pre>
+
+    <h3>Demo Perulangan</h3>
+    <form>
+        <label for="jumlah">Masukkan jumlah perulangan:</label><br>
+        <input type="number" id="jumlah" name="jumlah" min="1" max="10"><br><br>
+        <button type="button" onclick="demoLoop()">Tampilkan</button>
+    </form>
+    <div id="output"></div>
+
+    <hr>
+
+    <!-- Materi Percabangan IF-ELSE -->
+    <h2>Percabangan IF-ELSE</h2>
+    <p>Percabangan digunakan untuk mengeksekusi kode berdasarkan kondisi tertentu.</p>
+
+    <form name="eForm">
+        <h3>Bilangan Negatif, Nol, Atau Positif ???</h3>
+        Masukkan Bilangan : <input type="text" size="11" name="bilangan">
+        <p>
+            <input type="button" value="Tanya" onclick="tanyabilangan()">
+            <input type="reset" value="Ulang">
+        </p>
+    </form>
+
+    <br>
+    <a href="materi.html">Kembali ke Daftar Materi</a>
+
+</div>
+
+<script>
+    // Demo Perulangan
+    function demoLoop() {
+        var jumlah = document.getElementById("jumlah").value;
+        var hasil = "";
+        for (var i = 1; i <= jumlah; i++) {
+            hasil += "Perulangan ke-" + i + "<br>";
+        }
+        document.getElementById("output").innerHTML = hasil;
+    }
+
+    // Percabangan IF-ELSE
+    function tanyabilangan() {
+        var bil = parseFloat(document.eForm.bilangan.value);
+        var jenis = "";
+
+        if (isNaN(bil)) {
+            alert("Anda Belum memasukkan Bilangan");
+        } else {
+            if (bil > 0) {
+                jenis = " Adalah bilangan Positif";
+            } else if (bil < 0) {
+                jenis = " Adalah bilangan Negatif";
+            } else {
+                jenis = " Adalah Nol";
+            }
+            alert(bil + jenis);
+        }
+    }
+</script>
+
+</body>
+</html>

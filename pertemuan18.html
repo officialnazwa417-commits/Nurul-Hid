@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pertemuan18 - Objek JavaScript Lanjutan</title>
+
+    <style>
+        body{
+            font-family: Segoe UI, Arial, sans-serif;
+            background: linear-gradient(135deg, #0d47a1, #1976d2);
+            color: white;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .container{
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            text-align: center;
+            color: #0d47a1;
+            margin-bottom: 20px;
+        }
+
+        p{
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        button{
+            padding: 12px 25px;
+            background-color: #0d47a1;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover{
+            background-color: #1565c0;
+            transform: scale(1.05);
+        }
+
+        #hasil{
+            margin-top: 20px;
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #0d47a1;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .data-item{
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h3{
+            color: #0d47a1;
+            margin-top: 0;
+        }
+
+        .footer{
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .btn-kembali{
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #7dd5fa;
+    color: black;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.btn-kembali:hover{
+    background-color: #7dd5fa;
+    color: black;
+    transform: scale(1.05);
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>pertemuan18 - Objek JavaScript Lanjutan</h1>
+
+    <p>
+        Materi ini membahas penggunaan objek JavaScript lanjutan,
+        method objek, nested object, dan array dalam objek.
+        Klik tombol di bawah untuk menampilkan data objek mahasiswa.
+    </p>
+
+    <button onclick="tampilkanData()">Tampilkan Data Objek</button>
+
+    <div id="hasil"></div>
+
+<br>
+
+<a href="materi.html" class="btn-kembali">
+    Kembali ke Daftar Materi
+</a>
+
+<div class="footer">
+    2026 - Praktikum JavaScript
+</div>
+
+<script>
+
+function tampilkanData(){
+
+    const mahasiswa = {
+        nim: "241091750082",
+        nama: "Nurul Hidayah",
+        jurusan: "Sistem Informasi",
+
+        alamat: {
+            kota: "Serang",
+            provinsi: "Banten"
+        },
+
+        hobi: ["Coding", "Desain", "berniaga"],
+
+        tampilkanProfil: function(){
+            return `
+                <div class="data-item"><b>NIM :</b> ${this.nim}</div>
+                <div class="data-item"><b>Nama :</b> ${this.nama}</div>
+                <div class="data-item"><b>Jurusan :</b> ${this.jurusan}</div>
+                <div class="data-item"><b>Kota :</b> ${this.alamat.kota}</div>
+                <div class="data-item"><b>Provinsi :</b> ${this.alamat.provinsi}</div>
+                <div class="data-item"><b>Hobi :</b> ${this.hobi.join(", ")}</div>
+            `;
+        }
+    };
+
+    document.getElementById("hasil").innerHTML =
+        "<h3>Data Mahasiswa</h3>" +
+        mahasiswa.tampilkanProfil();
+}
+</script>
+
+</body>
+</html>

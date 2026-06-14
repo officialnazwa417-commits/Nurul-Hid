@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pertemuan8 - Dasar-Dasar JavaScript</title>
+
+<style>
+    body {
+        font-family: Segoe UI, Arial, sans-serif;
+        background: #0d47a1;
+        color: white;
+        padding: 40px;
+    }
+
+    .container {
+        background: white;
+        color: black;
+        padding: 30px;
+        border-radius: 15px;
+    }
+
+    h1 {
+        color: #0d47a1;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    h2 {
+        color: #1565c0;
+        margin-top: 25px;
+    }
+
+    button,
+    input[type="button"] {
+        background: #7dd5fa;
+        color: black;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+
+    button:hover,
+    input[type="button"]:hover {
+        background: #7dd5fa;
+    }
+
+    p,
+    div {
+        margin-top: 10px;
+    }
+
+    pre {
+        background: #f4f4f4;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 15px;
+        background: #7dd5fa;
+        color: black;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+    }
+
+    a:hover {
+        background: #7dd5fa;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>pertemuan8 - Dasar-Dasar JavaScript</h1>
+
+    <h2>a. Menuliskan Teks</h2>
+
+<pre>
+document.getElementById("hello").innerHTML =
+"Hello World!";
+</pre>
+
+<button onclick="tampilHello()">Tampilkan Hello World</button>
+<p id="hello"></p>
+
+    <h2>b. Memformat Teks dengan HTML</h2>
+
+<pre>
+document.getElementById("format").innerHTML =
+"&lt;h2&gt;Hello World!&lt;/h2&gt;";
+</pre>
+
+<button onclick="formatTeks()">Tampilkan Judul</button>
+<div id="format"></div>
+
+    <h2>c. Script di HEAD</h2>
+
+<pre>
+function message() {
+    alert("Hello World");
+}
+</pre>
+
+<button onclick="message()">Tampilkan Alert</button>
+
+    <h2>d. Script di BODY</h2>
+
+<pre>
+function scriptBody() {
+    document.getElementById("bodyOutput")
+    .innerHTML = "Script di BODY";
+}
+</pre>
+
+<button onclick="scriptBody()">Jalankan Script</button>
+<p id="bodyOutput"></p>
+
+    <h2>e. Script Eksternal</h2>
+    <p>Script eksternal biasanya dipanggil menggunakan:</p>
+
+    <pre>
+&lt;script src="script.js"&gt;&lt;/script&gt;
+    </pre>
+
+    <h2>f. Variabel</h2>
+
+<pre>
+var nama = "Hege";
+</pre>
+
+<button onclick="tampilVariabel()">Tampilkan Variabel</button>
+<p id="variabel"></p>
+
+    <h2>g. Fungsi</h2>
+
+<pre>
+function myfunction() {
+    alert("HELLO");
+}
+</pre>
+
+<input type="button"
+onclick="myfunction()"
+value="Call Function">
+
+    <h2>h. Fungsi Dengan Argumen</h2>
+
+<pre>
+function myfunctionArg(txt) {
+    alert(txt);
+}
+</pre>
+
+<input type="button"
+onclick="myfunctionArg('Hello')"
+value="Call Function">
+
+    <h2>i. Fungsi Dengan Argumen</h2>
+
+<pre>
+myfunctionArg('Good Morning!');
+myfunctionArg('Good Evening!');
+</pre>
+
+<input type="button"
+onclick="myfunctionArg('Good Morning!')"
+value="Morning">
+
+<input type="button"
+onclick="myfunctionArg('Good Evening!')"
+value="Evening">
+
+    <h2>j. Fungsi Return Nilai</h2>
+
+<pre>
+function myFunctionReturn() {
+    return "Hello, have a nice day!";
+}
+</pre>
+
+<button onclick="returnNilai()">
+Tampilkan Return
+</button>
+
+<p id="returnOutput"></p>
+
+    <h2>k. Fungsi Return Dengan Argumen</h2>
+
+<pre>
+function total(a,b){
+    return a+b;
+}
+</pre>
+
+<button onclick="hitungTotal()">
+Hitung 2 + 3
+</button>
+
+<p id="totalOutput"></p>
+
+    <br><br>
+
+<div class="menu-nav">
+
+    <a href="materi.html">
+        Kembali ke Daftar Materi
+    </a>
+
+</div>
+
+<script>
+
+function tampilHello() {
+    document.getElementById("hello").innerHTML = "Hello World!";
+}
+
+function formatTeks() {
+    document.getElementById("format").innerHTML =
+    "<h2>Hello World!</h2>";
+}
+
+function scriptBody() {
+    document.getElementById("bodyOutput").innerHTML =
+    "This message is written when the page loads";
+}
+
+function tampilVariabel() {
+    var name = "Hege";
+    document.getElementById("variabel").innerHTML = name;
+}
+
+function message() {
+    alert("This alert box was called with the onload event");
+}
+
+function myfunction() {
+    alert("HELLO");
+}
+
+function myfunctionArg(txt) {
+    alert(txt);
+}
+
+function myFunctionReturn() {
+    return "Hello, have a nice day!";
+}
+
+function total(numberA, numberB) {
+    return numberA + numberB;
+}
+
+function returnNilai() {
+    document.getElementById("returnOutput").innerHTML =
+    myFunctionReturn();
+}
+
+function hitungTotal() {
+    document.getElementById("totalOutput").innerHTML =
+    "2 + 3 = " + total(2,3);
+}
+
+</script>
+
+</body>
+</html>

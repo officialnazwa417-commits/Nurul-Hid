@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>pertemuan3 - PHP</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            background: #0d47a1;
+            color: white;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        a {
+            background: #7dd5fa;
+            color: black;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        h1, h2 {
+            color: #0d47a1;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+        }
+        input, textarea {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .btn {
+            margin-top: 15px;
+            text-align: center;
+        }
+        .btn input {
+            background: #7dd5fa;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        hr {
+            margin: 30px 0;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>pertemuan3 - PHP</h1>
+    <h2>PHP Dasar</h2>
+
+    <h3>Pengertian PHP</h3>
+    <p>PHP adalah bahasa pemrograman server-side yang digunakan untuk membuat website dinamis.</p>
+
+    <hr>
+    <!-- Contoh 1: Form Beasiswa -->
+    <h3>Contoh PHP: Form Beasiswa</h3>
+    <form action="beasiswa_output.php" method="post">
+        <h4>PENERIMAAN BEASISWA</h4>
+        <p>Nama: <input type="text" name="nama"></p>
+        <p>NIM: <input type="text" name="nim"></p>
+        <p>Kelas: <input type="text" name="kelas"></p>
+        <p>Jurusan:
+            <select name="jurusan">
+                <option value="Sistem Informasi">SI</option>
+                <option value="Teknik Informatika">TI</option>
+            </select>
+        </p>
+        <p>Jenis Kelamin:
+            <input type="radio" value="Pria" name="jekel"> Pria
+            <input type="radio" value="Wanita" name="jekel"> Wanita
+        </p>
+        <p>IPK: <input type="text" size="4" name="ipk"></p>
+        <input type="submit" value="Kirim">
+        <input type="reset" value="Reset">
+    </form>
+
+    <hr>
+    <!-- Contoh 2: Guest Book -->
+    <h3>Contoh PHP: Guest Book</h3>
+    <form name="F" method="post" action="mailto:irawan@unikom.ac.id?subject=Form">
+        <table align="center" border="1" cellpadding="10" cellspacing="0" width="500">
+            <tr bgcolor="gray">
+                <td colspan="2" align="center"><h2>Guest Book</h2></td>
+            </tr>
+            <tr bgcolor="peachpuff">
+                <td>Nama Anda:</td>
+                <td><input type="text" name="nama" size="30"></td>
+            </tr>
+            <tr bgcolor="peachpuff">
+                <td>Email Anda:</td>
+                <td><input type="text" name="email" size="30"></td>
+            </tr>
+            <tr bgcolor="peachpuff">
+                <td>Komentar Anda:</td>
+                <td><textarea name="cs" rows="5" cols="50"></textarea></td>
+            </tr>
+            <tr bgcolor="orange">
+                <td colspan="2" align="center">
+                    <input type="button" name="thesubmit" value="Kirim" onclick="isiForm(this.form)">
+                    <input type="reset" value="Hapus">
+                </td>
+            </tr>
+            <tr bgcolor="gray">
+                <td colspan="2" align="center"><b>Terima Kasih Telah Mengisi Guest Book</b></td>
+            </tr>
+        </table>
+    </form>
+
+    <hr>
+    <!-- Contoh 3: Form Registrasi -->
+    <h3>Contoh PHP: Form Registrasi</h3>
+    <form action="register.php" method="post">
+        <table border="0" align="center">
+            <tr>
+                <td>Username:</td>
+                <td><input type="text" name="username" size="25" required></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="password" size="25" required></td>
+            </tr>
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" name="email" size="30" required></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Daftar">
+                    <input type="reset" value="Ulang">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <hr>
+    <!-- Contoh 4: Validasi Form -->
+    <h3>Contoh JavaScript: Validasi Form</h3>
+    <form name="myForm" onsubmit="return validasiForm()">
+        <label>Nama:</label>
+        <input type="text" name="nama">
+
+        <label>Email:</label>
+        <input type="text" name="email">
+
+        <label>Komentar:</label>
+        <textarea name="komentar" rows="4"></textarea>
+
+        <div class="btn">
+            <input type="submit" value="Kirim">
+            <input type="reset" value="Reset">
+        </div>
+    </form>
+
+    <br>
+    <a href="materi.html">Kembali ke Daftar Materi</a>
+
+</div>
+
+<script type="text/javascript">
+// Validasi Guest Book
+function isiemail(form) {
+    return !(form.email.value == "" || form.email.value.indexOf('@') == -1 || form.email.value.indexOf('.') == -1);
+}
+function isikomentar(form) {
+    return form.cs.value != "";
+}
+function isiForm(form) {
+    if (isiemail(form) && isikomentar(form)) {
+        form.submit();
+    } else {
+        var teks = "Ada Kesalahan Isian :";
+        if (!isiemail(form)) teks += "\nEmail Anda";
+        if (!isikomentar(form)) teks += "\nKomentar Anda";
+        alert(teks);
+    }
+}
+
+// Validasi Form tambahan
+function validasiForm() {
+    var nama = document.forms["myForm"]["nama"].value;
+    var email = document.forms["myForm"]["email"].value;
+    var komentar = document.forms["myForm"]["komentar"].value;
+    var pesan = "";
+
+    if (nama == "") {
+        pesan += "- Nama harus diisi\n";
+    }
+    if (email == "") {
+        pesan += "- Email harus diisi\n";
+    } else {
+        var polaEmail = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!polaEmail.test(email)) {
+            pesan += "- Format email tidak valid\n";
+        }
+    }
+    if (komentar == "") {
+        pesan += "- Komentar harus diisi\n";
+    }
+
+    if (pesan != "") {
+        alert("Ada kesalahan:\n" + pesan);
+        return false;
+    }
+    return true;
+}
+</script>
+</body>
+</html>

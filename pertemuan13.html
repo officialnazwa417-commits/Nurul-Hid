@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pertemuan13 - Objek JavaScript Lanjutan</title>
+
+<style>
+
+body{
+    font-family: Segoe UI, Arial, sans-serif;
+    background:#0d47a1;
+    color:white;
+    padding:40px;
+}
+
+.container{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+}
+
+h1{
+    color:#0d47a1;
+    text-align:center;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:25px;
+}
+
+.card{
+    background:#f4f4f4;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+button{
+    background:#1565c0;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+.hasil{
+    margin-top:15px;
+    line-height:1.8;
+}
+
+.menu{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.menu a{
+    flex:1;
+    min-width:180px;
+    text-align:center;
+}
+
+a{
+    display:inline-block;
+    margin-top:20px;
+    background:#7dd5fa;
+    color:black;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+a:hover{
+    background:#7dd5fa;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+@media screen and (max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .menu{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>pertemuan13</h1>
+<h1>Objek JavaScript Lanjutan</h1>
+
+<div class="menu">
+    <a href="#array">Array</a>
+    <a href="#window">Window</a>
+    <a href="#document">Document</a>
+</div>
+
+<!-- ARRAY -->
+
+<h2 id="array">1. Objek Array</h2>
+
+<div class="card">
+
+<p>
+Contoh penggunaan Array JavaScript.
+</p>
+
+<button onclick="tampilArray()">
+Tampilkan Data Array
+</button>
+
+<div id="hasilArray" class="hasil"></div>
+
+</div>
+
+<!-- WINDOW -->
+
+<h2 id="window">2. Objek Window Lanjutan</h2>
+
+<div class="card">
+
+<p>
+Contoh penggunaan alert, prompt, confirm dan open.
+</p>
+
+<button onclick="latihanWindow()">
+Jalankan Window
+</button>
+
+<div id="hasilWindow" class="hasil"></div>
+
+</div>
+
+<!-- DOCUMENT -->
+
+<h2 id="document">3. Objek Document Lanjutan</h2>
+
+<div class="card">
+
+<p>
+Masukkan nama untuk ditampilkan menggunakan DOM.
+</p>
+
+<input type="text" id="nama" placeholder="Masukkan Nama">
+
+<button onclick="ubahDocument()">
+Tampilkan Nama
+</button>
+
+<button onclick="ubahWarna()">
+Ubah Warna Halaman
+</button>
+
+<div id="hasilDocument" class="hasil"></div>
+
+</div>
+
+<a href="materi.html">
+Kembali ke Daftar Materi
+</a>
+
+</div>
+
+<script>
+
+/* ====================
+   ARRAY
+==================== */
+
+function tampilArray(){
+
+var mahasiswa = [
+"Aulia",
+"Nazwa",
+"Shafa",
+"Rizky",
+"Dimas"
+];
+
+var hasil = "";
+
+for(var i=0; i<mahasiswa.length; i++){
+
+hasil +=
+(i+1) + ". " +
+mahasiswa[i] +
+"<br>";
+
+}
+
+hasil +=
+"<br>Total Data = " +
+mahasiswa.length;
+
+document.getElementById("hasilArray")
+.innerHTML = hasil;
+
+}
+
+/* ====================
+   WINDOW
+==================== */
+
+function latihanWindow(){
+
+alert("Selamat Datang");
+
+var nama =
+prompt("Siapa nama Anda?");
+
+var setuju =
+confirm("Apakah Anda mahasiswa?");
+
+if(setuju){
+
+document.getElementById("hasilWindow")
+.innerHTML =
+"Hallo <b>" +
+nama +
+"</b><br>Selamat belajar JavaScript.";
+
+}else{
+
+document.getElementById("hasilWindow")
+.innerHTML =
+"Hallo <b>" +
+nama +
+"</b><br>Terima kasih telah berkunjung.";
+
+}
+
+}
+
+/* ====================
+   DOCUMENT
+==================== */
+
+function ubahDocument(){
+
+var nama =
+document.getElementById("nama").value;
+
+document.getElementById("hasilDocument")
+.innerHTML =
+"Selamat Datang <b>" +
+nama +
+"</b>";
+
+document.title =
+"Halo " + nama;
+
+}
+
+function ubahWarna(){
+
+var warna = [
+"#ffeb3b",
+"#4caf50",
+"#2196f3",
+"#9c27b0",
+"#ff5722"
+];
+
+var random =
+Math.floor(
+Math.random()*warna.length
+);
+
+document.body.style.backgroundColor =
+warna[random];
+
+}
+
+</script>
+
+</body>
+</html>

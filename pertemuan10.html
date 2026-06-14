@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pertemuan10 - Responsive Design dengan CSS</title>
+
+<style>
+body{
+    font-family: Segoe UI, Arial, sans-serif;
+    background:#0d47a1;
+    color:white;
+    padding:40px;
+}
+
+.container{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+}
+
+h1{
+    color:#0d47a1;
+    text-align:center;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:25px;
+}
+
+pre{
+    background:#f4f4f4;
+    padding:15px;
+    border-radius:5px;
+    overflow:auto;
+}
+
+.demo-layout{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.kolom{
+    flex:1;
+    background:#2196f3;
+    color:white;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+/* Responsive Design */
+@media screen and (max-width:768px){
+    .demo-layout{
+        flex-direction:column;
+    }
+}
+
+a{
+    display:inline-block;
+    margin-top:20px;
+    background:#7dd5fa;
+    color:black;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+a:hover{
+    background:#7dd5fa;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>pertemuan10 - Responsive Design dengan CSS</h1>
+
+<h2>Apa itu Responsive Design?</h2>
+
+<p>
+Responsive Design adalah teknik membuat tampilan website
+agar dapat menyesuaikan ukuran layar perangkat seperti
+komputer, tablet, dan smartphone.
+</p>
+
+<h2>Contoh CSS Responsive</h2>
+
+<pre>
+.container{
+    display:flex;
+}
+
+@media screen and (max-width:768px){
+    .container{
+        flex-direction:column;
+    }
+}
+</pre>
+
+<h2>Contoh Layout Responsive</h2>
+
+<p>
+Coba kecilkan ukuran browser. Saat layar kecil,
+3 kolom akan berubah menjadi 1 kolom ke bawah.
+</p>
+
+<div class="demo-layout">
+    <div class="kolom">Kolom 1</div>
+    <div class="kolom">Kolom 2</div>
+    <div class="kolom">Kolom 3</div>
+</div>
+
+<h2>Penggunaan Media Query</h2>
+
+<pre>
+@media screen and (max-width:768px){
+
+    .demo-layout{
+        flex-direction:column;
+    }
+
+}
+</pre>
+
+<h2>Keuntungan Responsive Design</h2>
+
+<ul>
+    <li>Tampilan lebih rapi di semua perangkat</li>
+    <li>Nyaman digunakan di smartphone</li>
+    <li>Meningkatkan pengalaman pengguna</li>
+    <li>Website terlihat lebih profesional</li>
+</ul>
+
+<h2>Kesimpulan</h2>
+
+<p>
+Responsive Design menggunakan CSS Media Query untuk
+menyesuaikan tampilan website berdasarkan ukuran layar.
+Teknik ini sangat penting dalam pengembangan website modern.
+</p>
+
+<br>
+
+<a href="materi.html">
+Kembali ke Daftar Materi
+</a>
+
+</div>
+
+</body>
+</html>

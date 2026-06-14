@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>pertemuan14 - Dasar-dasar JSP</title>
+
+<style>
+
+body{
+    font-family: Segoe UI, Arial, sans-serif;
+    background:#0d47a1;
+    color:white;
+    padding:40px;
+}
+
+.container{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+}
+
+h1{
+    color:#0d47a1;
+    text-align:center;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:25px;
+}
+
+.card{
+    background:#f4f4f4;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+pre{
+    background:#e8e8e8;
+    padding:15px;
+    border-radius:8px;
+    overflow:auto;
+}
+
+a{
+    display:inline-block;
+    margin-top:20px;
+    background:#7dd5fa;
+    color:black;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+a:hover{
+    background:#7dd5fa;
+}
+
+.menu{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.menu a{
+    flex:1;
+    text-align:center;
+}
+
+.output{
+    margin-top:15px;
+    padding:15px;
+    background:#fff;
+    border-left:5px solid #1565c0;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>pertemuan14</h1>
+<h1>Dasar JSP (Java Server Pages)</h1>
+
+<div class="menu">
+    <a href="#hello">Hello World</a>
+    <a href="#scriptlet">Scriptlet</a>
+    <a href="#directive">Directive</a>
+</div>
+
+<!-- HELLO WORLD -->
+
+<h2 id="hello">1. Hello World JSP</h2>
+
+<div class="card">
+
+<p>Contoh program JSP sederhana.</p>
+
+<pre>
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;h2&gt;Hello World JSP&lt;/h2&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<div class="output">
+<h3>Hello World JSP</h3>
+</div>
+
+</div>
+
+<!-- SCRIPTLET -->
+
+<h2 id="scriptlet">2. JSP Scriptlet</h2>
+
+<div class="card">
+
+<p>Scriptlet digunakan untuk menulis kode Java di dalam JSP.</p>
+
+<pre>
+&lt;%
+String nama = "Nurul Hidayah";
+out.println("Nama : " + nama);
+%&gt;
+</pre>
+
+<div class="output">
+
+<%
+String nama = "Nurul Hidayah";
+out.println("Nama : " + nama);
+%>
+
+</div>
+
+</div>
+
+<!-- DIRECTIVE -->
+
+<h2 id="directive">3. JSP Directive</h2>
+
+<div class="card">
+
+<p>Directive digunakan untuk memberikan informasi kepada JSP Container.</p>
+
+<pre>
+&lt;%@ page contentType="text/html" %&gt;
+&lt;%@ page import="java.util.Date" %&gt;
+</pre>
+
+<div class="output">
+
+<%@ page import="java.util.Date" %>
+
+Tanggal dan Waktu Server :
+
+<br><br>
+
+<%= new Date() %>
+
+</div>
+
+</div>
+
+<a href="materi.html">
+Kembali ke Daftar Materi
+</a>
+
+</div>
+
+</body>
+</html>

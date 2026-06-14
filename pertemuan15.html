@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pertemuan15 - Kejadian Event</title>
+
+<style>
+
+body{
+    font-family: Segoe UI, Arial, sans-serif;
+    background:#0d47a1;
+    color:white;
+    padding:40px;
+}
+
+.container{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+}
+
+h1{
+    color:#0d47a1;
+    text-align:center;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:25px;
+}
+
+.card{
+    background:#f4f4f4;
+    padding:20px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+button{
+    background:#1565c0;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    margin:5px;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.menu{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.menu a{
+    flex:1;
+    min-width:180px;
+    text-align:center;
+}
+
+a{
+    display:inline-block;
+    margin-top:20px;
+    background:#7dd5fa;
+    color:black;
+    text-decoration:none;
+    padding:10px 20px;
+    border-radius:10px;
+}
+
+a:hover{
+    background:#7dd5fa;
+}
+
+img{
+    max-width:120px;
+    margin-top:10px;
+}
+
+.hasil{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+@media screen and (max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .menu{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+
+<script>
+
+/* =========================
+   EVENT ONCLICK
+========================= */
+
+function warna(pilihan){
+
+    alert("Anda Memilih Warna " + pilihan);
+
+    document.body.style.backgroundColor =
+    pilihan;
+
+}
+
+function kipasOn(){
+
+    document.getElementById("kipas").src =
+    "https://cdn-icons-png.flaticon.com/512/2972/2972531.png";
+
+}
+
+function kipasOff(){
+
+    document.getElementById("kipas").src =
+    "https://cdn-icons-png.flaticon.com/512/32/32339.png";
+
+}
+
+/* =========================
+   EVENT ONFOCUS & ONBLUR
+========================= */
+
+function masukkanNIM(){
+
+    if(document.formku.nim.value==""){
+
+        alert("Anda belum memasukkan NIM");
+
+    }
+
+}
+
+function masukkanNama(){
+
+    if(document.formku.nama.value==""){
+
+        alert("Anda belum memasukkan Nama");
+
+    }
+
+}
+
+function masukkanAlamat(){
+
+    if(document.formku.alamat.value==""){
+
+        alert("Anda belum memasukkan Alamat");
+
+    }
+
+}
+
+function terimakasih(){
+
+    if(
+        document.formku.nim.value!="" &&
+        document.formku.nama.value!="" &&
+        document.formku.alamat.value!=""){
+
+        alert("Terima Kasih Telah Mengisi Data");
+
+    }else{
+
+        alert("Mohon Data Dilengkapi");
+
+    }
+
+}
+
+/* =========================
+   EVENT ONLOAD & ONUNLOAD
+========================= */
+
+function tanggal(){
+
+    alert(
+    "Selamat Datang Teman\nSilahkan Masuk Ke Websitaku"
+    );
+
+}
+
+function timer(){
+
+    var d = new Date();
+
+    var jam = d.getHours();
+    var menit = d.getMinutes();
+    var detik = d.getSeconds();
+
+    document.getElementById("jam").innerHTML =
+    jam + ":" + menit + ":" + detik;
+
+    setTimeout(timer,1000);
+
+}
+
+function tutup(){
+
+    alert(
+    "Terimakasih Telah Berkunjung\nJangan Lupa Datang Kembali"
+    );
+
+}
+
+/* =========================
+   EVENT ONMOUSEOVER
+   & ONMOUSEOUT
+========================= */
+
+function fanOn(){
+
+    document.getElementById("fan2").src =
+    "https://cdn-icons-png.flaticon.com/512/2972/2972531.png";
+
+}
+
+function fanOff(){
+
+    document.getElementById("fan2").src =
+    "https://cdn-icons-png.flaticon.com/512/32/32339.png";
+
+}
+
+</script>
+
+</head>
+
+<body onload="tanggal();timer();" onunload="tutup()">
+
+<div class="container">
+
+<h1>pertemuan15</h1>
+<h1>Event (Kejadian)</h1>
+
+<div class="menu">
+
+    <a href="#onclick">
+        Event OnClick
+    </a>
+
+    <a href="#focus">
+        OnFocus & OnBlur
+    </a>
+
+    <a href="#load">
+        OnLoad & OnUnload
+    </a>
+
+    <a href="#mouse">
+        OnMouseOver & OnMouseOut
+    </a>
+
+</div>
+
+<!-- ONCLICK -->
+
+<h2 id="onclick">
+1. Event OnClick
+</h2>
+
+<div class="card">
+
+<p>Pilih warna favorit Anda :</p>
+
+<button onclick="warna('lightblue')">
+Biru
+</button>
+
+<button onclick="warna('pink')">
+Pink
+</button>
+
+<button onclick="warna('burlywood')">
+Coklat
+</button>
+
+<button onclick="warna('darkgray')">
+Kelabu
+</button>
+
+<button onclick="warna('orange')">
+Oranye
+</button>
+
+<br><br>
+
+<img
+id="kipas"
+src="https://cdn-icons-png.flaticon.com/512/32/32339.png">
+
+<br>
+
+<button onclick="kipasOn()">
+On
+</button>
+
+<button onclick="kipasOff()">
+Off
+</button>
+
+</div>
+
+<!-- ONFOCUS & ONBLUR -->
+
+<h2 id="focus">
+2. Event OnFocus dan OnBlur
+</h2>
+
+<div class="card">
+
+<form name="formku">
+
+<input
+type="text"
+name="nim"
+placeholder="Masukkan NIM"
+onblur="masukkanNIM()">
+
+<input
+type="text"
+name="nama"
+placeholder="Masukkan Nama"
+onblur="masukkanNama()">
+
+<input
+type="text"
+name="alamat"
+placeholder="Masukkan Alamat"
+onblur="masukkanAlamat()">
+
+<button
+type="button"
+onclick="terimakasih()">
+
+Kirim
+
+</button>
+
+</form>
+
+</div>
+
+<!-- ONLOAD & ONUNLOAD -->
+
+<h2 id="load">
+3. Event OnLoad dan OnUnload
+</h2>
+
+<div class="card">
+
+<h3>
+Jam Digital
+</h3>
+
+<div id="jam"
+style="font-size:25px;
+font-weight:bold;
+color:#1565c0;">
+</div>
+
+</div>
+
+<!-- ONMOUSEOVER & ONMOUSEOUT -->
+
+<h2 id="mouse">
+4. Event OnMouseOver dan OnMouseOut
+</h2>
+
+<div class="card">
+
+<p>
+Arahkan mouse ke gambar :
+</p>
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/25/25231.png"
+onmouseover="this.style.transform='scale(1.2)'"
+onmouseout="this.style.transform='scale(1)'">
+
+<br><br>
+
+<img
+id="fan2"
+src="https://cdn-icons-png.flaticon.com/512/32/32339.png"
+onmouseover="fanOn()"
+onmouseout="fanOff()">
+
+</div>
+
+<a href="materi.html">
+Kembali ke Daftar Materi
+</a>
+
+</div>
+
+</body>
+</html>
